@@ -183,7 +183,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 
   <section class="top" aria-label="Find a drink">
     <div class="srow">
-      <input class="srch" id="q" type="search" placeholder="Search a drink or ingredient" aria-label="Search a drink or ingredient" autocomplete="off">
+      <input class="srch" id="q" type="search" placeholder="Search drink, rum or brand" aria-label="Search by drink, ingredient, rum or brand" autocomplete="off">
       <button class="btn" id="fbtn" type="button" aria-expanded="false" aria-controls="adv">Filters<span id="fn"></span></button>
     </div>
     <div class="chips scroll" id="f-b" role="group" aria-label="Base spirit"></div>
@@ -433,6 +433,11 @@ var D=[
 {n:"Maple Old Fashioned",b:"Whiskey",d:1,min:3,g:"Rocks",m:"stir",long:0,tx:[2,0,2],ing:[["Bourbon",2],["Maple syrup",0.25],["Angostura bitters",2,"dash"]],st:["Add everything to a rocks glass with a large ice cube.","Stir for 20 seconds."],gar:"Orange peel"},
 {n:"Bourbon Smash Highball",b:"Whiskey",d:1,min:3,g:"Highball",m:"build",long:1,tx:[1,1,0],ing:[["Bourbon",2],["Lemon juice",0.5],["Ginger beer",3],["Mint leaves",4,"pc"]],st:["Gently press the mint with the lemon juice in the glass.","Add ice and the bourbon.","Top with ginger beer."],gar:"Mint sprig"},
 
+/* ---- Twin Fin ---- */
+{n:"Lychee Daiquiri",b:"Rum",br:"Twin Fin",d:1,min:3,g:"Coupe",m:"shake",long:0,tx:[2,3,0],ing:[["Coconut lychee rum",2],["Lime juice",1],["Simple syrup",0.5]],st:["Shake everything with ice for 12 seconds.","Strain into a chilled coupe."],gar:"Lime wheel"},
+{n:"Lychee Rum and Soda",b:"Rum",br:"Twin Fin",d:1,min:1,g:"Highball",m:"build",long:1,tx:[1,1,0],ing:[["Coconut lychee rum",1.5],["Soda water",4]],st:["Fill a highball with ice.","Add the rum, top with soda and squeeze in a lime wedge."],gar:"Lime wedge"},
+{n:"Lychee Pineapple Cooler",b:"Rum",br:"Twin Fin",d:1,min:2,g:"Highball",m:"shake",long:1,tx:[3,1,0],ing:[["Coconut lychee rum",1.5],["Pineapple juice",3],["Lime juice",0.5]],st:["Shake everything with ice.","Strain over fresh ice."],gar:"Pineapple wedge"},
+{n:"Lychee Rum Mule",b:"Rum",br:"Twin Fin",d:1,min:2,g:"Copper mug",m:"build",long:1,tx:[2,1,0],ing:[["Coconut lychee rum",1.5],["Lime juice",0.5],["Ginger beer",4]],st:["Fill a mug with ice.","Add the rum and lime juice.","Top with ginger beer."],gar:"Lime wedge"},
 /* ---- Easy rum ---- */
 {n:"Rum Punch",b:"Rum",d:1,min:3,g:"Hurricane",m:"build",long:1,tx:[3,2,0],ing:[["White rum",1.5],["Dark rum",1],["Pineapple juice",2],["Orange juice",2],["Lime juice",0.5],["Grenadine",0.5]],st:["Fill a tall glass with ice.","Add everything except the grenadine and stir.","Pour the grenadine down the side so it sinks."],gar:"Orange slice and a cherry"},
 {n:"Banana Daiquiri",b:"Rum",d:1,min:4,g:"Hurricane",m:"blend",long:1,tx:[3,2,0],ing:[["White rum",2],["Lime juice",1],["Simple syrup",0.5],["Ripe banana",1,"pc"]],st:["Add everything to a blender with 1 cup of ice (per serving).","Blend until smooth."],gar:"Banana slice"},
@@ -484,7 +489,7 @@ function tastes(x){var t=[];if(x.tx[0]>=2)t.push("Sweet");if(x.tx[1]>=2)t.push("
 function glassType(x){return x.hot?"Hot":(x.long?"Long":"Short")}
 /* Sugar-free = no added sugar. sf 1: as written. sf 2: only syrups or mixers that have a zero-sugar version. sf 0: has liqueur, sweet juice, etc. */
 var SWAP=/syrup|honey|sugar|agave|maple|demerara|tonic|cola|ginger ale|ginger beer|lemonade|limeade|lemon-lime soda|grapefruit soda/;
-var SUG=/liqueur|cointreau|triple sec|curacao|amaretto|campari|aperol|amaro|sweet vermouth|chartreuse|maraschino|benedictine|drambuie|galliano|schnapps|irish cream|creme de|cream of coconut|coconut rum|grenadine|orgeat|juice|puree|cider|port\b|lillet|pimm|limoncello|heering|frozen|mango|banana/;
+var SUG=/liqueur|cointreau|triple sec|curacao|amaretto|campari|aperol|amaro|sweet vermouth|chartreuse|maraschino|benedictine|drambuie|galliano|schnapps|irish cream|creme de|cream of coconut|coconut rum|lychee rum|grenadine|orgeat|juice|puree|cider|port\b|lillet|pimm|limoncello|heering|frozen|mango|banana/;
 function sugarClass(x){
   var sw=[];
   for(var i=0;i<x.ing.length;i++){
@@ -521,7 +526,9 @@ function matches(x){
     else if(glassType(x)!==F.s)return false;
   }
   if(F.q){
-    var hay=(x.n+" "+x.b+" "+x.ing.map(function(i){return i[0]}).join(" ")).toLowerCase();
+    var hay=(x.n+" "+x.b+" "+(x.br||"")+" "+x.ing.map(function(i){return i[0]}).join(" ")).toLowerCase();
+    if(/coconut rum/.test(hay))hay+=" malibu";
+    if(x.n==="Bacardi Cocktail")hay+=" bacardi";
     if(hay.indexOf(F.q)<0)return false;
   }
   return true;
@@ -609,6 +616,7 @@ darkrum:["Dark rum","Aged or molasses-rich rum with caramel and baking spice not
 agedrum:["Aged rum","Rum aged in oak for years, smooth and rich. Jamaican rum is funky and fruity.",["Dark rum","Another aged rum, such as a Barbados or Demerara rum"],"aged"],
 agricole:["Rhum agricole","Rum made from fresh sugar cane juice, mostly from Martinique. Grassy and vegetal.",["Cachaca, which is also made from fresh cane juice","White rum"],"rhum agricole"],
 cachaca:["Cachaca","Brazilian spirit from fresh sugar cane juice. Grassy and a bit funky. It is the base of the caipirinha.",["Rhum agricole","White rum"],"cachaca"],
+lycheerum:["Coconut lychee rum","Rum flavored with coconut and lychee. These recipes use Twin Fin, 38% ABV.",["Coconut rum plus a splash of lychee juice","White rum plus lychee syrup, with less sweetener elsewhere"],"lychee rum"],
 coconutrum:["Coconut rum","Rum flavored with coconut and sweetened, such as Malibu. Around 21% ABV.",["White rum plus 1/2 oz cream of coconut, with less sweetener elsewhere","White rum plus a splash of coconut water"],"coconut rum"],
 cognac:["Cognac","Grape brandy from the Cognac region of France, double-distilled and aged in oak.",["Armagnac","Any decent brandy","Spanish brandy de Jerez"],"cognac"],
 brandy:["Brandy","Spirit distilled from wine or other fruit. Mid-priced brandy is fine for mixing.",["Cognac","Bourbon in a pinch"],"brandy"],
@@ -723,7 +731,7 @@ var MATCH=[
 [/^(apple|pear|peach) slices$|^diced green apple$|^(mango|pineapple) chunks$|^kiwi slices$|^(blueberries|blackberries|raspberries)$/,"sangriafruit"],
 [/mezcal/,"mezcal"],[/tequila/,"tequila"],[/citrus vodka|vanilla vodka|^vodka$/,"vodka"],[/old tom|^gin$/,"gin"],
 [/islay/,"islay"],[/blended scotch/,"scotch"],[/irish whiskey/,"irishwhiskey"],[/rye whiskey/,"rye"],[/^bourbon/,"bourbon"],[/^whiskey$/,"whiskey"],
-[/rhum agricole/,"agricole"],[/cachaca/,"cachaca"],[/coconut rum/,"coconutrum"],[/aged jamaican|aged rum/,"agedrum"],[/dark rum/,"darkrum"],[/white rum|light rum|^rum$/,"whiterum"],
+[/rhum agricole/,"agricole"],[/cachaca/,"cachaca"],[/coconut rum/,"coconutrum"],[/lychee rum/,"lycheerum"],[/aged jamaican|aged rum/,"agedrum"],[/dark rum/,"darkrum"],[/white rum|light rum|^rum$/,"whiterum"],
 [/cognac/,"cognac"],[/^brandy$/,"brandy"],[/pisco/,"pisco"],[/applejack|calvados/,"applejack"],
 [/cointreau|triple sec|^orange liqueur/,"cointreau"],[/orange curacao/,"curacao"],[/grand marnier/,"grandmarnier"],[/coffee liqueur/,"coffeeliq"],[/amaretto/,"amaretto"],
 [/campari/,"campari"],[/aperol/,"aperol"],[/licor 43/,"licor43"],[/amaro del capo/,"capo"],[/amaro nonino/,"nonino"],[/maraschino/,"maraschino"],[/cherry heering/,"heering"],
@@ -871,7 +879,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.1",NOTES=[
+var VERSION="2.2",NOTES=[
+["2.2",["4 new Twin Fin Coconut and Lychee Rum drinks: Lychee Daiquiri, Lychee Rum and Soda, Lychee Pineapple Cooler, Lychee Rum Mule.","Search now covers brands as well as drinks, ingredients and rum types."]],
 ["2.1",["New drinks: Carajillo, 43 Sour, 43 and Milk, Capo and Soda, Black Manhattan, Capo Paper Plane, Bobby Burns, B and B and Three Bottle Riff.","Ingredient guide now covers Licor 43 and Amaro del Capo."]],
 ["2.0",["New drink: Tequila Espresso Martini (blanco tequila, coffee liqueur, espresso, simple syrup)."]],
 ["1.9",["New drink: Too Soon (Sam Ross: gin, Cynar, lemon, rich syrup, orange)."]],
@@ -946,7 +955,7 @@ function ingDetail(k){
 }
 function sheetHtml(x){
   var f=isFav(x);
-  var h='<div class="band" data-b="'+x.b+'"><div><h2 id="sh-name">'+x.n+'</h2><div class="sub">'+x.b+' | '+x.g+' | '+METHOD[x.m]+'</div></div>'
+  var h='<div class="band" data-b="'+x.b+'"><div><h2 id="sh-name">'+x.n+'</h2><div class="sub">'+x.b+(x.br?' | '+x.br:'')+' | '+x.g+' | '+METHOD[x.m]+'</div></div>'
    +'<div class="band-r"><div class="band-b"><button class="x" id="sfav" type="button" aria-pressed="'+f+'" aria-label="Save this drink">'+(f?"&#9829;":"&#9825;")+'</button><button class="x" id="close" type="button" aria-label="Close recipe">&times;</button></div>'
    +'<div class="rec">'+DIFF[x.d]+'<span>'+x.min+' min</span></div></div></div>';
   h+='<div class="sb" data-b="'+x.b+'"><div class="art">'+glassSVG(x,120)+'</div>';
