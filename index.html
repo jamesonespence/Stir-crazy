@@ -81,6 +81,9 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 13px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--tile-hover)}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.x svg{display:block;margin:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;font-weight:600;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.toast[hidden]{display:none}
 .shr{margin-top:14px;display:grid;gap:6px}
 .shr .btn{width:100%;padding:11px 13px}
 .shr-l{font-size:12px;color:var(--muted);word-break:break-all;text-align:center}
@@ -220,6 +223,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 
 <div class="ov" id="ov" hidden>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-name"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 </div>
 
 <script>
@@ -877,7 +881,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.6",NOTES=[
+var VERSION="2.7",NOTES=[
+["2.7",["Share icon added to the top right of every drink card, next to the heart and close buttons."]],
 ["2.6",["Share button on every drink: shares or copies a link that opens that exact drink in the app.","Opening a drink updates the address, so the link can also be copied from the browser bar."]],
 ["2.5",["New drink: Seelbach (bourbon, orange liqueur, two bitters, sparkling wine).","Ingredient guide notes sparkling rose as a swap for sparkling wine."]],
 ["2.4",["New drink: Campari Margarita (the Aperol Margarita made with Campari, a much more bitter drink)."]],
@@ -958,7 +963,7 @@ function ingDetail(k){
 function sheetHtml(x){
   var f=isFav(x);
   var h='<div class="band" data-b="'+x.b+'"><div><h2 id="sh-name">'+x.n+'</h2><div class="sub">'+x.b+' | '+x.g+' | '+METHOD[x.m]+'</div></div>'
-   +'<div class="band-r"><div class="band-b"><button class="x" id="sfav" type="button" aria-pressed="'+f+'" aria-label="Save this drink">'+(f?"&#9829;":"&#9825;")+'</button><button class="x" id="close" type="button" aria-label="Close recipe">&times;</button></div>'
+   +'<div class="band-r"><div class="band-b"><button class="x" id="sshare2" type="button" aria-label="Share this drink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></button><button class="x" id="sfav" type="button" aria-pressed="'+f+'" aria-label="Save this drink">'+(f?"&#9829;":"&#9825;")+'</button><button class="x" id="close" type="button" aria-label="Close recipe">&times;</button></div>'
    +'<div class="rec">'+DIFF[x.d]+'<span>'+x.min+' min</span></div></div></div>';
   h+='<div class="sb" data-b="'+x.b+'"><div class="art">'+glassSVG(x,120)+'</div>';
   h+='<div class="sec"><div class="sec-t"><div class="sec-h">Ingredients<span class="sc" id="scv">'+fmtScale(serv)+'x</span></div><div class="mini">'
@@ -1011,7 +1016,11 @@ function route(){
   if(!$("ov").hidden&&cur&&slugOf(cur.n)===h)return;
   for(var i=0;i<D.length;i++)if(slugOf(D[i].n)===h){openSheet(i,null);return}
 }
-function shareMsg(t){var m=$("shm");if(m)m.textContent=t}
+var toastT;
+function shareMsg(t){
+  var m=$("shm");if(m)m.textContent=t;
+  var tt=$("toast");if(tt){tt.textContent=t;tt.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){tt.hidden=true},2200)}
+}
 function copyText(t){
   function legacy(){
     try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);return ok}catch(err){return false}
@@ -1039,7 +1048,7 @@ $("ov").addEventListener("click",function(e){
   if((b=e.target.closest("[data-sc]"))){serv=+b.dataset.sc;fid="sc"+b.dataset.sc}
   else if((b=e.target.closest(".opt input"))){var on=+b.dataset.n;optOff[on]=!b.checked;fid="o"+on}
   else if((b=e.target.closest("[data-u]"))){unit=b.dataset.u;try{localStorage.setItem("cp-unit",unit)}catch(err){}}
-  else if(e.target.closest("#sshare")){doShare(cur);return}
+  else if(e.target.closest("#sshare,#sshare2")){doShare(cur);return}
   else if(e.target.closest("#sfav")){toggleFav(cur);fid="sfav";render()}
   else if((b=e.target.closest(".ing-b"))){var n=+b.dataset.n;openIng=(openIng===n)?-1:n;fid="ib"+n}
   else if((b=e.target.closest(".ing-find"))){F.k=b.dataset.k;F.q="";$("q").value="";closeSheet();render();window.scrollTo(0,0);return}
