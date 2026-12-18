@@ -81,6 +81,10 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 13px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--tile-hover)}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.shr{margin-top:14px;display:grid;gap:6px}
+.shr .btn{width:100%;padding:11px 13px}
+.shr-l{font-size:12px;color:var(--muted);word-break:break-all;text-align:center}
+.shr-m{font-size:13px;font-weight:600;color:var(--ink);text-align:center;min-height:18px}
 .btn[aria-expanded="true"]{background:var(--tile-hover)}
 
 .grid{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -873,7 +877,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.5",NOTES=[
+var VERSION="2.6",NOTES=[
+["2.6",["Share button on every drink: shares or copies a link that opens that exact drink in the app.","Opening a drink updates the address, so the link can also be copied from the browser bar."]],
 ["2.5",["New drink: Seelbach (bourbon, orange liqueur, two bitters, sparkling wine).","Ingredient guide notes sparkling rose as a swap for sparkling wine."]],
 ["2.4",["New drink: Campari Margarita (the Aperol Margarita made with Campari, a much more bitter drink)."]],
 ["2.3",["Paloma now lists grapefruit juice and soda water as separate ingredients."]],
@@ -975,21 +980,53 @@ function sheetHtml(x){
   x.st.forEach(function(s){h+='<li><span>'+s+'</span></li>'});
   h+='</ol></div>';
   var sg=x.sf===1?'<div><b>Sugar:</b> none added</div>':x.sf===2?'<div><b>Sugar-free swap:</b> use a zero-sugar version of '+x.sw.join(", ")+'.</div>':'';
-  h+='<div class="foot"><div><b>Garnish:</b> '+x.gar+'</div><div><b>Taste:</b> '+tasteLine(x)+'</div>'+sg+'</div></div>';
+  h+='<div class="foot"><div><b>Garnish:</b> '+x.gar+'</div><div><b>Taste:</b> '+tasteLine(x)+'</div>'+sg+'</div>';
+  h+='<div class="shr"><button class="btn pri" id="sshare" type="button">Share this drink</button><div class="shr-m" id="shm" role="status" aria-live="polite"></div><div class="shr-l">'+shareUrl(x).replace("https://","")+'</div></div></div>';
   return h;
 }
 function paint(focusId){
   $("sheet").innerHTML=sheetHtml(cur);
   var el=$(focusId||"close");if(el)el.focus();
 }
+var SITE="https://jamesonespence.github.io/Stir-crazy/";
+function slugOf(n){return n.toLowerCase().replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function shareUrl(x){return SITE+"#"+slugOf(x.n)}
+function setHash(h){
+  try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(err){}
+}
 function openSheet(i,from){
   cur=D[i];lastTile=from;serv=1;openIng=-1;optOff={};
   $("ov").hidden=false;document.body.style.overflow="hidden";
+  setHash(slugOf(cur.n));
   paint();
 }
 function closeSheet(){
   $("ov").hidden=true;document.body.style.overflow="";
+  setHash("");
   if(lastTile&&document.body.contains(lastTile))lastTile.focus();
+}
+function route(){
+  var h=(location.hash||"").replace(/^#/,"").toLowerCase();
+  if(!h){if(!$("ov").hidden){$("ov").hidden=true;document.body.style.overflow=""}return}
+  if(!$("ov").hidden&&cur&&slugOf(cur.n)===h)return;
+  for(var i=0;i<D.length;i++)if(slugOf(D[i].n)===h){openSheet(i,null);return}
+}
+function shareMsg(t){var m=$("shm");if(m)m.textContent=t}
+function copyText(t){
+  function legacy(){
+    try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=document.execCommand("copy");document.body.removeChild(ta);return ok}catch(err){return false}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(t).then(function(){return true},function(){return legacy()});
+  }
+  return Promise.resolve(legacy());
+}
+function doShare(x){
+  var url=shareUrl(x),data={title:x.n+" | Stir Crazy",text:"Try the "+x.n+" on Stir Crazy",url:url};
+  function fallback(){copyText(url).then(function(ok){shareMsg(ok?"Link copied":"Copy the link below")})}
+  if(navigator.share){
+    navigator.share(data).catch(function(err){if(err&&err.name==="AbortError")return;fallback()});
+  }else fallback();
 }
 $("ov").addEventListener("click",function(e){
   if(e.target===$("ov")||e.target.closest("#close")){closeSheet();return}
@@ -1002,6 +1039,7 @@ $("ov").addEventListener("click",function(e){
   if((b=e.target.closest("[data-sc]"))){serv=+b.dataset.sc;fid="sc"+b.dataset.sc}
   else if((b=e.target.closest(".opt input"))){var on=+b.dataset.n;optOff[on]=!b.checked;fid="o"+on}
   else if((b=e.target.closest("[data-u]"))){unit=b.dataset.u;try{localStorage.setItem("cp-unit",unit)}catch(err){}}
+  else if(e.target.closest("#sshare")){doShare(cur);return}
   else if(e.target.closest("#sfav")){toggleFav(cur);fid="sfav";render()}
   else if((b=e.target.closest(".ing-b"))){var n=+b.dataset.n;openIng=(openIng===n)?-1:n;fid="ib"+n}
   else if((b=e.target.closest(".ing-find"))){F.k=b.dataset.k;F.q="";$("q").value="";closeSheet();render();window.scrollTo(0,0);return}
@@ -1022,5 +1060,7 @@ $("ov").addEventListener("change",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("ov").hidden)closeSheet()});
 render();
+window.addEventListener("hashchange",route);
+route();
 </script>
 </body></html>
