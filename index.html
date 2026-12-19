@@ -167,6 +167,12 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 .art{display:flex;justify-content:center;padding:6px 0 2px;background:var(--bg);border-radius:8px}
 .verbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 .linkbtn{font:inherit;font-size:12px;color:var(--muted);background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer}
+.vbtns{display:flex;gap:16px}
+.lg-s{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.lg-r{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:10px;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
+.lg-r b{font-weight:600;color:var(--muted);white-space:nowrap;font-size:13px}
+.lg-r:hover{background:var(--tile-hover)}
+.lg-e{font-size:14px;color:var(--muted);padding:6px 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
 .notes h3{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
 .notes h4{margin:12px 0 2px;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.04em}
@@ -181,8 +187,9 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 </style></head><body>
 
 <div class="app">
-  <div class="verbar"><span id="vtxt"></span><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></div>
+  <div class="verbar"><span id="vtxt"></span><span class="vbtns"><button type="button" id="logbtn" class="linkbtn" aria-expanded="false">Drink log</button><button type="button" id="relbtn" class="linkbtn" aria-expanded="false">Release notes</button></span></div>
     <section id="notes" class="panel notes" hidden></section>
+    <section id="logpanel" class="panel notes" hidden></section>
   <header class="hd">
     <h1>Stir Crazy</h1>
     <div class="meta" id="meta"></div>
@@ -881,7 +888,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.7",NOTES=[
+var VERSION="2.8",NOTES=[
+["2.8",["Drink log: every drink opened on the live site is recorded with the date and time. Tap Drink log at the top to see the most viewed drinks and the recent views, and tap any entry to open that drink."]],
 ["2.7",["Share icon added to the top right of every drink card, next to the heart and close buttons."]],
 ["2.6",["Share button on every drink: shares or copies a link that opens that exact drink in the app.","Opening a drink updates the address, so the link can also be copied from the browser bar."]],
 ["2.5",["New drink: Seelbach (bourbon, orange liqueur, two bitters, sparkling wine).","Ingredient guide notes sparkling rose as a swap for sparkling wine."]],
@@ -913,7 +921,45 @@ var VERSION="2.7",NOTES=[
 ]]];
 $("vtxt").textContent="Stir Crazy v"+VERSION;
 $("notes").innerHTML="<h3>Release notes</h3>"+NOTES.map(function(n){return "<h4>v"+n[0]+"</h4><ul>"+n[1].map(function(t){return "<li>"+t+"</li>"}).join("")+"</ul>"}).join("");
-$("relbtn").addEventListener("click",function(){var o=$("notes").hidden;$("notes").hidden=!o;this.setAttribute("aria-expanded",o)});
+$("relbtn").addEventListener("click",function(){var o=$("notes").hidden;$("notes").hidden=!o;this.setAttribute("aria-expanded",o);if(o)hideLog()});
+/* Shared drink log: a Google Apps Script web app writes each view to a Google Sheet */
+var LOG_URL="https://script.google.com/macros/s/AKfycbzuvQDpFUB1qQKheXwiFJA3m90RD9bz4qk8JR9azBpWdQp34jIAN8AZ0wwtvqMB_Wqo/exec";
+var LIVE=/github\.io$/.test(location.hostname);
+function logView(name){
+  if(!LIVE)return;
+  try{fetch(LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({drink:name}),keepalive:true}).catch(function(){})}catch(err){}
+}
+function hideLog(){$("logpanel").hidden=true;$("logbtn").setAttribute("aria-expanded","false")}
+function logWhen(t){
+  var d=new Date(t);if(isNaN(d.getTime()))return "";
+  return d.toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+}
+function renderLog(rows){
+  var idx={};D.forEach(function(x,i){idx[x.n]=i});
+  var list=rows.filter(function(r){return r&&idx.hasOwnProperty(r.d)}).reverse();
+  var h='<h3>Drink log</h3><p class="lg-s">Drinks opened by everyone on the live site. Tap one to open it.</p>';
+  if(!list.length){$("logpanel").innerHTML=h+'<div class="lg-e">No views logged yet.</div>';return}
+  var cnt={};list.forEach(function(r){cnt[r.d]=(cnt[r.d]||0)+1});
+  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||(a<b?-1:1)}).slice(0,5);
+  h+='<h4>Most viewed</h4>'+top.map(function(n){return '<button type="button" class="lg-r" data-i="'+idx[n]+'"><span>'+n+'</span><b>'+cnt[n]+(cnt[n]===1?' view':' views')+'</b></button>'}).join("");
+  h+='<h4>Recent views</h4>'+list.slice(0,50).map(function(r){return '<button type="button" class="lg-r" data-i="'+idx[r.d]+'"><span>'+r.d+'</span><b>'+logWhen(r.t)+'</b></button>'}).join("");
+  $("logpanel").innerHTML=h;
+}
+$("logbtn").addEventListener("click",function(){
+  var o=$("logpanel").hidden;
+  if(!o){hideLog();return}
+  $("notes").hidden=true;$("relbtn").setAttribute("aria-expanded","false");
+  $("logpanel").hidden=false;this.setAttribute("aria-expanded","true");
+  $("logpanel").innerHTML='<h3>Drink log</h3><div class="lg-e">Loading...</div>';
+  if(!LIVE){$("logpanel").innerHTML='<h3>Drink log</h3><div class="lg-e">The log is available on the live site.</div>';return}
+  fetch(LOG_URL).then(function(r){return r.json()}).then(renderLog).catch(function(){
+    $("logpanel").innerHTML='<h3>Drink log</h3><div class="lg-e">The log is unavailable right now. Try again in a minute.</div>';
+  });
+});
+$("logpanel").addEventListener("click",function(e){
+  var b=e.target.closest(".lg-r");if(!b)return;
+  hideLog();openSheet(+b.dataset.i,null);
+});
 function frac(x){
   var r=Math.round(x*8)/8,w=Math.floor(r),f=r-w;
   var m={0:"",0.125:"1/8",0.25:"1/4",0.375:"3/8",0.5:"1/2",0.625:"5/8",0.75:"3/4",0.875:"7/8"};
@@ -1004,6 +1050,7 @@ function openSheet(i,from){
   $("ov").hidden=false;document.body.style.overflow="hidden";
   setHash(slugOf(cur.n));
   paint();
+  logView(cur.n);
 }
 function closeSheet(){
   $("ov").hidden=true;document.body.style.overflow="";
