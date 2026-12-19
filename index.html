@@ -267,7 +267,8 @@ var D=[
 {n:"Lime Margarita",b:"Tequila",d:1,min:3,g:"Rocks",m:"shake",long:0,tx:[1,3,0],ing:[["Blanco tequila",1],["Lime juice",1],["Triple sec",0.75],["Agave syrup",0.25],["Salt",1,"pinch"]],st:["Add everything to a shaker, including a pinch of salt, and shake with ice for 12 seconds.","Strain over fresh ice.","Make the syrup with 2 parts agave to 1 part warm water."],gar:"Lime wheel"},
 {n:"Jasmine",b:"Gin",d:2,min:3,g:"Coupe",m:"shake",long:0,tx:[1,2,1],ing:[["Gin",1.5],["Lemon juice",0.75],["Cointreau",0.5],["Campari",0.25]],st:["Shake everything with ice for 12 seconds.","Double strain into a chilled coupe."],gar:"Lemon twist"},
 {n:"White Negroni",b:"Gin",d:1,min:3,g:"Rocks",m:"stir",long:0,tx:[1,0,3],ing:[["Gin",1.5],["Lillet Blanc",1],["Suze",1]],st:["Stir everything with ice for 20 seconds.","Strain over one large ice cube."],gar:"Lemon peel"},
-{n:"Bijou",b:"Gin",d:2,min:4,g:"Coupe",m:"stir",long:0,tx:[2,0,2],ing:[["Gin",1],["Green Chartreuse",1],["Sweet vermouth",1],["Orange bitters",1,"dash"]],st:["Stir everything with ice for 30 seconds.","Strain into a chilled coupe.","No green Chartreuse? Swap in 1 oz Benedictine. It will be sweeter, so use 3/4 oz sweet vermouth."],gar:"Lemon peel and a cherry"},
+{n:"Bijou",b:"Gin",d:2,min:4,g:"Coupe",m:"stir",long:0,tx:[2,0,2],ing:[["Gin",1],["Green Chartreuse",1],["Sweet vermouth",1],["Orange bitters",1,"dash"]],st:["Stir everything with ice for 30 seconds.","Strain into a chilled coupe.","No green Chartreuse? Swap in 1 oz Benedictine. It will be sweeter, so use 3/4 oz sweet vermouth.","Prefer a smoother, less sweet drink? Try the Modern Bijou."],gar:"Lemon peel and a cherry"},
+{n:"Modern Bijou",b:"Gin",d:2,min:4,g:"Coupe",m:"stir",long:0,tx:[1,0,2],ing:[["Gin",1.5],["Sweet vermouth",1],["Green Chartreuse",0.75],["Orange bitters",1,"dash"]],st:["Stir everything with ice for 30 seconds.","Strain into a chilled coupe.","This is the modern ratio, with more gin and less Chartreuse than the classic equal-parts Bijou."],gar:"Lemon twist and a cherry"},
 {n:"50/50 Martini",b:"Gin",d:1,min:3,g:"Martini",m:"stir",long:0,tx:[0,0,2],ing:[["Gin",1.5],["Dry vermouth",1.5],["Orange bitters",2,"dash"]],st:["Stir everything with ice for 30 seconds.","Strain into a chilled martini glass."],gar:"Lemon twist"},
 {n:"Bamboo",b:"Liqueur & wine",d:1,min:3,g:"Coupe",m:"stir",long:0,tx:[0,0,1],ing:[["Dry sherry",1.5],["Dry vermouth",1.5],["Orange bitters",1,"dash"],["Angostura bitters",1,"dash"]],st:["Stir everything with ice for 20 seconds.","Strain into a chilled coupe."],gar:"Lemon twist"},
 {n:"El Presidente",b:"Rum",d:2,min:4,g:"Coupe",m:"stir",long:0,tx:[1,0,1],ing:[["Aged rum",1.5],["Dry vermouth",1],["Orange curacao",0.25],["Grenadine",0.25]],st:["Stir everything with ice for 25 seconds.","Strain into a chilled coupe."],gar:"Orange peel"},
@@ -908,7 +909,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.9",NOTES=[
+var VERSION="2.10",NOTES=[
+["2.10",["New drink: Modern Bijou, with the modern ratio of 1 1/2 oz gin, 1 oz sweet vermouth and 3/4 oz green Chartreuse. The classic Bijou now points to it."]],
 ["2.9",["Back to drinks button at the top and bottom of every drink, and the phone back button or swipe now returns to the drink list.","Search is smarter: it ignores accents and apostrophes (Benedictine, Peychauds), matches words in any order, and finds drinks by ingredient names such as triple sec."]],
 ["2.8",["Drink log: every drink opened on the live site is recorded with the date and time. Tap Drink log at the top to see the most viewed drinks and the recent views, and tap any entry to open that drink."]],
 ["2.7",["Share icon added to the top right of every drink card, next to the heart and close buttons."]],
