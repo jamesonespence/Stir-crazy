@@ -178,6 +178,25 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 .lg-r small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .lg-r b{font-weight:600;color:var(--muted);white-space:nowrap;font-size:13px}
 .lg-r:hover{background:var(--tile-hover)}
+button,.chip,.open,.fav{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.totop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:7;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--bg);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+body.ovopen .totop{display:none}
+@media (max-width:700px){
+  .app{gap:10px}
+  .top{display:contents}
+  .srow{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:8px 0;margin-block:-4px;border-bottom:1px solid transparent}
+  body.stuck .srow{border-bottom-color:var(--line);box-shadow:0 4px 8px -6px rgba(0,0,0,.25)}
+  h1{font-size:30px}
+  .hd{gap:2px 10px}
+  .count{font-size:18px}
+  .count span{font-size:12px;margin-left:4px}
+  .bar{flex-wrap:nowrap;gap:6px}
+  .btns{flex-wrap:nowrap}
+  .btn{padding:8px 11px}
+  .chip{padding:9px 14px}
+  .open{min-height:76px}
+  .verbar{margin-bottom:-4px}
+}
 body.srching .verbar,body.srching .hd,body.srching #f-b,body.srching #f-tg,body.srching .panel{display:none}
 .lg-e{font-size:14px;color:var(--muted);padding:6px 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
@@ -912,7 +931,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.12",NOTES=[
+var VERSION="2.13",NOTES=[
+["2.13",["Phone layout: the search bar now stays pinned at the top while you scroll.","Tighter header, and the drink count with Reset and Surprise me now fit on one row.","Back-to-top button appears when you scroll down the list.","Bigger tap targets on filter chips and no tap delay."]],
 ["2.12",["Drink log is now a single list: each drink appears once, ordered by when it was last viewed, with its total number of views."]],
 ["2.11",["Fixed the page zooming in and getting cut off on the right when tapping the search box on an iPhone.","Searching on a phone: the title and filters tuck away so results sit right under the search box, the keyboard Search key closes the keyboard, and scrolling the list hides it too. The title and filters return when the search box is empty."]],
 ["2.10",["New drink: Modern Bijou, with the modern ratio of 1 1/2 oz gin, 1 oz sweet vermouth and 3/4 oz green Chartreuse. The classic Bijou now points to it."]],
@@ -1164,6 +1184,11 @@ window.addEventListener("touchstart",function(e){ty0=e.touches[0].clientY},{pass
 window.addEventListener("touchmove",function(e){
   if(document.activeElement===qEl&&ty0!==null&&Math.abs(e.touches[0].clientY-ty0)>14)qEl.blur();
 },{passive:true});
+var topBtn=document.createElement("button");topBtn.type="button";topBtn.className="totop";topBtn.id="totop";topBtn.setAttribute("aria-label","Back to top");topBtn.innerHTML="&#8593;";topBtn.hidden=true;document.body.appendChild(topBtn);var tpTick=false;
+function onScr(){tpTick=false;var y=window.scrollY||0;document.body.classList.toggle("stuck",y>90);topBtn.hidden=y<700}
+window.addEventListener("scroll",function(){if(!tpTick){tpTick=true;requestAnimationFrame(onScr)}},{passive:true});
+topBtn.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});
+onScr();
 render();
 window.addEventListener("hashchange",route);
 route();
