@@ -61,7 +61,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);display:grid;gap:8px;padding-block:8px;border-bottom:1px solid var(--line)}
 .srow{display:flex;gap:8px}
-.srch{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.srch{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .srch:focus-visible,.chip:focus-visible,.btn:focus-visible,.x:focus-visible,.step-b:focus-visible,.open:focus-visible,.fav:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -177,6 +177,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 .lg-r{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:10px;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
 .lg-r b{font-weight:600;color:var(--muted);white-space:nowrap;font-size:13px}
 .lg-r:hover{background:var(--tile-hover)}
+body.srching .verbar,body.srching .hd,body.srching #f-b,body.srching #f-tg,body.srching .panel{display:none}
 .lg-e{font-size:14px;color:var(--muted);padding:6px 0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
 .notes h3{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
@@ -202,7 +203,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 
   <section class="top" aria-label="Find a drink">
     <div class="srow">
-      <input class="srch" id="q" type="search" placeholder="Search a drink or ingredient" aria-label="Search a drink or ingredient" autocomplete="off">
+      <input class="srch" id="q" type="search" enterkeyhint="search" placeholder="Search a drink or ingredient" aria-label="Search a drink or ingredient" autocomplete="off">
       <button class="btn" id="fbtn" type="button" aria-expanded="false" aria-controls="adv">Filters<span id="fn"></span></button>
     </div>
     <div class="chips scroll" id="f-b" role="group" aria-label="Base spirit"></div>
@@ -576,6 +577,7 @@ var res=[];
 function render(){
   res=D.filter(matches);
   syncChips();
+  syncSrch();
   var act=[];
   if(F.t)act.push(F.t);
   if(F.s)act.push(F.s==="Short"||F.s==="Long"?F.s+" drink":F.s);
@@ -909,7 +911,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.10",NOTES=[
+var VERSION="2.11",NOTES=[
+["2.11",["Fixed the page zooming in and getting cut off on the right when tapping the search box on an iPhone.","Searching on a phone: the title and filters tuck away so results sit right under the search box, the keyboard Search key closes the keyboard, and scrolling the list hides it too. The title and filters return when the search box is empty."]],
 ["2.10",["New drink: Modern Bijou, with the modern ratio of 1 1/2 oz gin, 1 oz sweet vermouth and 3/4 oz green Chartreuse. The classic Bijou now points to it."]],
 ["2.9",["Back to drinks button at the top and bottom of every drink, and the phone back button or swipe now returns to the drink list.","Search is smarter: it ignores accents and apostrophes (Benedictine, Peychauds), matches words in any order, and finds drinks by ingredient names such as triple sec."]],
 ["2.8",["Drink log: every drink opened on the live site is recorded with the date and time. Tap Drink log at the top to see the most viewed drinks and the recent views, and tap any entry to open that drink."]],
@@ -1144,6 +1147,15 @@ $("ov").addEventListener("change",function(e){
   e.target.value=fmtNum(cur.ing[pi][1]*(unit==="oz"?1:30)*serv);
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("ov").hidden)closeSheet()});
+var qEl=$("q"),blurT,ty0=null;
+function syncSrch(){document.body.classList.toggle("srching",document.activeElement===qEl||!!qEl.value)}
+qEl.addEventListener("focus",function(){clearTimeout(blurT);syncSrch();window.scrollTo(0,0)});
+qEl.addEventListener("blur",function(){clearTimeout(blurT);blurT=setTimeout(syncSrch,350)});
+qEl.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();qEl.blur()}});
+window.addEventListener("touchstart",function(e){ty0=e.touches[0].clientY},{passive:true});
+window.addEventListener("touchmove",function(e){
+  if(document.activeElement===qEl&&ty0!==null&&Math.abs(e.touches[0].clientY-ty0)>14)qEl.blur();
+},{passive:true});
 render();
 window.addEventListener("hashchange",route);
 route();
