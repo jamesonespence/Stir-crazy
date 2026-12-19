@@ -175,6 +175,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
 .vbtns{display:flex;gap:16px}
 .lg-s{margin:0 0 6px;font-size:13px;color:var(--muted)}
 .lg-r{display:flex;justify-content:space-between;align-items:baseline;width:100%;gap:10px;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;font:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer}
+.lg-r small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .lg-r b{font-weight:600;color:var(--muted);white-space:nowrap;font-size:13px}
 .lg-r:hover{background:var(--tile-hover)}
 body.srching .verbar,body.srching .hd,body.srching #f-b,body.srching #f-tg,body.srching .panel{display:none}
@@ -911,7 +912,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.11",NOTES=[
+var VERSION="2.12",NOTES=[
+["2.12",["Drink log is now a single list: each drink appears once, ordered by when it was last viewed, with its total number of views."]],
 ["2.11",["Fixed the page zooming in and getting cut off on the right when tapping the search box on an iPhone.","Searching on a phone: the title and filters tuck away so results sit right under the search box, the keyboard Search key closes the keyboard, and scrolling the list hides it too. The title and filters return when the search box is empty."]],
 ["2.10",["New drink: Modern Bijou, with the modern ratio of 1 1/2 oz gin, 1 oz sweet vermouth and 3/4 oz green Chartreuse. The classic Bijou now points to it."]],
 ["2.9",["Back to drinks button at the top and bottom of every drink, and the phone back button or swipe now returns to the drink list.","Search is smarter: it ignores accents and apostrophes (Benedictine, Peychauds), matches words in any order, and finds drinks by ingredient names such as triple sec."]],
@@ -962,13 +964,19 @@ function logWhen(t){
 }
 function renderLog(rows){
   var idx={};D.forEach(function(x,i){idx[x.n]=i});
-  var list=rows.filter(function(r){return r&&idx.hasOwnProperty(r.d)}).reverse();
-  var h='<h3>Drink log</h3><p class="lg-s">Drinks opened by everyone on the live site. Tap one to open it.</p>';
+  var list=rows.filter(function(r){return r&&idx.hasOwnProperty(r.d)});
+  var h='<h3>Drink log</h3><p class="lg-s">Drinks opened by everyone on the live site, most recently viewed first, with total views. Tap one to open it.</p>';
   if(!list.length){$("logpanel").innerHTML=h+'<div class="lg-e">No views logged yet.</div>';return}
-  var cnt={};list.forEach(function(r){cnt[r.d]=(cnt[r.d]||0)+1});
-  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||(a<b?-1:1)}).slice(0,5);
-  h+='<h4>Most viewed</h4>'+top.map(function(n){return '<button type="button" class="lg-r" data-i="'+idx[n]+'"><span>'+n+'</span><b>'+cnt[n]+(cnt[n]===1?' view':' views')+'</b></button>'}).join("");
-  h+='<h4>Recent views</h4>'+list.slice(0,50).map(function(r){return '<button type="button" class="lg-r" data-i="'+idx[r.d]+'"><span>'+r.d+'</span><b>'+logWhen(r.t)+'</b></button>'}).join("");
+  var by={};
+  list.forEach(function(r){
+    var t=new Date(r.t).getTime()||0,e=by[r.d];
+    if(!e)by[r.d]={n:r.d,c:1,t:t,raw:r.t};
+    else{e.c++;if(t>=e.t){e.t=t;e.raw=r.t}}
+  });
+  var arr=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.t-a.t||(a.n<b.n?-1:1)}).slice(0,100);
+  h+=arr.map(function(e){
+    return '<button type="button" class="lg-r" data-i="'+idx[e.n]+'"><span>'+e.n+'<small>Last viewed '+logWhen(e.raw)+'</small></span><b>'+e.c+(e.c===1?' view':' views')+'</b></button>';
+  }).join("");
   $("logpanel").innerHTML=h;
 }
 $("logbtn").addEventListener("click",function(){
