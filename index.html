@@ -111,6 +111,7 @@ h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,
   padding-block:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
 .sheet{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:auto 0}
 .band{background:var(--team-bg);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.band h2.lw{font-size:28px}
 .band h2{margin:0;font-family:var(--display);font-weight:800;font-size:34px;line-height:.95;text-transform:uppercase;overflow-wrap:break-word}
 .band>div:first-child{min-width:0}
 .band .sub{margin-top:5px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--team-acc)}
@@ -283,6 +284,12 @@ var D=[
 {n:"Ramos Gin Fizz",b:"Gin",d:3,min:10,g:"Collins",m:"shake",long:1,tx:[2,2,0],ing:[["Gin",2],["Lemon juice",0.5],["Lime juice",0.5],["Simple syrup",1],["Heavy cream",1],["Egg white",1,"pc"],["Orange flower water",3,"dash"],["Soda water","","top"]],st:["Add everything except the soda to a shaker. Shake without ice for 30 seconds.","Add ice and shake hard for a full minute.","Strain into a chilled glass with no ice.","Pour the soda in slowly so the foam rises above the rim."],gar:"None"},
 {n:"Moscow Mule",b:"Vodka",d:1,min:2,g:"Copper mug",m:"build",long:1,tx:[1,1,0],ing:[["Vodka",2],["Lime juice",0.5],["Ginger beer",4]],st:["Fill a mug with ice.","Add the vodka and lime juice.","Top with ginger beer and stir gently."],gar:"Lime wedge"},
 {n:"Cosmopolitan",b:"Vodka",d:2,min:4,g:"Coupe",m:"shake",long:0,tx:[2,2,0],ing:[["Citrus vodka",1.5],["Cointreau",1],["Lime juice",0.5],["Cranberry juice",1]],st:["Shake everything with ice for 12 seconds.","Strain into a chilled coupe."],gar:"Flamed orange peel"},
+{n:"Final Ward",b:"Whiskey",d:2,min:4,g:"Coupe",m:"shake",long:0,tx:[1,3,1],ing:[["Rye whiskey",0.75],["Green Chartreuse",0.75],["Maraschino liqueur",0.75],["Lemon juice",0.75]],st:["Shake everything with ice for 12 seconds.","Double strain into a chilled coupe.","It is a Last Word with rye and lemon in place of gin and lime."],gar:"Brandied cherry (optional)"},
+{n:"Chartreuse Swizzle",b:"Liqueur & wine",d:2,min:4,g:"Collins",m:"build",long:1,tx:[2,2,1],ing:[["Green Chartreuse",1.5],["Pineapple juice",1],["Lime juice",0.75],["Falernum",0.5]],st:["Fill a Collins glass about halfway with crushed ice and add everything.","Swizzle with a bar spoon, or stir hard, until the outside of the glass frosts.","Pack in more crushed ice to form a dome.","No falernum? Use 1/4 oz simple syrup and a dash of Angostura bitters."],gar:"Mint sprig and grated nutmeg"},
+{n:"Alaska",b:"Gin",d:1,min:3,g:"Coupe",m:"stir",long:0,tx:[0,0,2],ing:[["Gin",2],["Green Chartreuse",0.5],["Orange bitters",2,"dash"]],st:["Stir everything with ice for 30 seconds.","Strain into a chilled coupe and express a lemon peel over the top.","The classic uses Yellow Chartreuse, which is softer and sweeter. This version with Green Chartreuse is herbal and punchy."],gar:"Lemon twist"},
+{n:"Division Bell",b:"Tequila",d:2,min:4,g:"Coupe",m:"shake",long:0,tx:[1,3,2],ing:[["Mezcal",0.75],["Aperol",0.75],["Maraschino liqueur",0.75],["Lime juice",0.75]],st:["Shake everything with ice for 12 seconds.","Double strain into a chilled coupe.","A close cousin of the Last Word and the Naked and Famous, with no Chartreuse."],gar:"Grapefruit twist"},
+{n:"Green Chartreuse and Tonic",b:"Liqueur & wine",d:1,min:2,g:"Highball",m:"build",long:1,tx:[1,1,2],ing:[["Green Chartreuse",1.5],["Tonic water",4],["Lime wedge",1,"pc"]],st:["Fill a highball with ice.","Add the Chartreuse and squeeze in the lime.","Top with cold tonic and stir once."],gar:"Lime wedge"},
+{n:"Cucumber Stiletto",b:"Vodka",d:1,min:4,g:"Coupe",m:"shake",long:0,tx:[2,2,0],ing:[["Citrus vodka",1.5],["Elderflower liqueur",0.75],["Lime juice",0.75],["Simple syrup",0.75],["Cucumber slices",2,"pc"]],st:["Muddle the cucumber with the simple syrup in a shaker.","Add the vodka, elderflower liqueur and lime juice, then shake hard with ice for 12 seconds.","Double strain into a chilled coupe.","No citrus vodka? Use plain vodka and add a squeeze of lemon juice."],gar:"Cucumber slice"},
 {n:"Espresso Martini",b:"Vodka",d:2,min:5,g:"Coupe",m:"shake",long:0,tx:[2,0,1],ing:[["Vodka",2],["Coffee liqueur",1],["Fresh espresso",1],["Simple syrup",0.25]],st:["Brew the espresso and let it cool for a minute.","Shake everything hard with ice for 15 seconds.","Double strain into a chilled coupe."],gar:"Three coffee beans"},
 {n:"White Russian",b:"Vodka",d:1,min:2,g:"Rocks",m:"build",long:0,tx:[3,0,1],ing:[["Vodka",2],["Coffee liqueur",1],["Heavy cream",1]],st:["Add ice to a rocks glass.","Pour in the vodka and coffee liqueur.","Float the cream on top and stir lightly."],gar:"None"},
 {n:"Margarita",b:"Tequila",d:1,min:4,g:"Rocks",m:"shake",long:0,tx:[1,3,0],ing:[["Blanco tequila",2],["Cointreau",1],["Lime juice",1]],st:["Rub a lime wedge on half the rim and dip it in salt.","Shake everything with ice for 12 seconds.","Strain over fresh ice."],gar:"Lime wheel"},
@@ -461,7 +468,7 @@ var D=[
 {n:"Mudslide",b:"Vodka",d:1,min:2,g:"Rocks",m:"build",long:0,tx:[3,0,1],ing:[["Vodka",1],["Coffee liqueur",1],["Irish cream",1]],st:["Add ice to a rocks glass.","Pour in everything and stir."],gar:"Chocolate shavings"},
 
 /* ---- Easy gin ---- */
-{n:"Gin Buck",b:"Gin",d:1,min:2,g:"Highball",m:"build",long:1,tx:[1,1,0],ing:[["Gin",2],["Lemon juice",0.5],["Ginger ale",4]],st:["Fill a highball with ice.","Add the gin and lemon juice.","Top with ginger ale and stir."],gar:"Lemon wedge"},
+{n:"Gin Buck",b:"Gin",d:1,min:2,g:"Highball",m:"build",long:1,tx:[1,1,0],ing:[["Gin",2],["Lemon juice",0.75],["Ginger beer",4]],st:["Fill a highball with ice.","Add the gin and lemon juice.","Top with ginger beer and stir gently.","No ginger beer? Use ginger ale and cut the lemon juice to 1/2 oz."],gar:"Lemon wedge"},
 {n:"Gin Fizz",b:"Gin",d:1,min:3,g:"Highball",m:"shake",long:1,tx:[1,2,0],ing:[["Gin",2],["Lemon juice",0.75],["Simple syrup",0.5],["Soda water","","top"]],st:["Shake the gin, lemon and syrup with ice.","Strain into a glass over fresh ice.","Top with soda."],gar:"Lemon wheel"},
 {n:"Gin Sour",b:"Gin",d:1,min:3,g:"Rocks",m:"shake",long:0,tx:[2,3,0],ing:[["Gin",2],["Lemon juice",0.75],["Simple syrup",0.75]],st:["Shake everything with ice for 12 seconds.","Strain over fresh ice."],gar:"Lemon wheel"},
 {n:"Orange Blossom",b:"Gin",d:1,min:3,g:"Coupe",m:"shake",long:0,tx:[2,1,0],ing:[["Gin",1.5],["Orange juice",1.5],["Sweet vermouth",0.5]],st:["Shake everything with ice for 12 seconds.","Strain into a chilled coupe."],gar:"Orange slice"},
@@ -688,6 +695,7 @@ nonino:["Amaro Nonino","Bittersweet Italian amaro made from grappa, with caramel
 maraschino:["Maraschino liqueur","Clear, funky cherry liqueur made from Marasca cherries, such as Luxardo. Not the same as the juice from cherry jars.",["Cherry Heering, which is sweeter and darker","Kirsch plus a bar spoon of simple syrup","Leave it out, but the drink loses some complexity"],"maraschino"],
 heering:["Cherry Heering","Danish dark cherry liqueur. Sweeter than maraschino.",["Maraschino liqueur","Kirsch plus a little simple syrup"],"cherry heering"],
 gchart:["Green Chartreuse","French herbal liqueur made by monks from 130 herbs. 55% ABV, intense and vegetal.",["Yellow Chartreuse, which is milder and sweeter","Benedictine, which is much sweeter and softer (add a bar spoon of extra lemon or lime)","Genepy","Strega"],"green chartreuse"],
+falernum:["Falernum","Spiced lime and almond syrup from the Caribbean, such as Velvet Falernum. Low in alcohol.",["Orgeat with a pinch of allspice and a little lime zest","Simple syrup with a dash of Angostura bitters"],"falernum"],
 ychart:["Yellow Chartreuse","Sweeter, lower-proof (40%) Chartreuse with honey and saffron notes.",["Green Chartreuse, which is stronger (use a little less)","Strega","Benedictine"],"yellow chartreuse"],
 benedictine:["Benedictine","Honeyed French herbal liqueur with spice and hyssop notes.",["Yellow Chartreuse","Drambuie"],"benedictine"],
 drambuie:["Drambuie","Scotch-based liqueur with honey, herbs and spices.",["Benedictine","Scotch plus a little honey syrup"],"drambuie"],
@@ -788,7 +796,7 @@ var MATCH=[
 [/cognac/,"cognac"],[/^brandy$/,"brandy"],[/pisco/,"pisco"],[/applejack|calvados/,"applejack"],
 [/cointreau|triple sec|^orange liqueur/,"cointreau"],[/orange curacao/,"curacao"],[/grand marnier/,"grandmarnier"],[/coffee liqueur/,"coffeeliq"],[/amaretto/,"amaretto"],
 [/campari/,"campari"],[/aperol/,"aperol"],[/licor 43/,"licor43"],[/amaro del capo/,"capo"],[/amaro nonino/,"nonino"],[/maraschino/,"maraschino"],[/cherry heering/,"heering"],
-[/green chartreuse/,"gchart"],[/yellow chartreuse/,"ychart"],[/benedictine/,"benedictine"],[/drambuie/,"drambuie"],[/galliano/,"galliano"],[/fernet/,"fernet"],
+[/falernum/,"falernum"],[/green chartreuse/,"gchart"],[/yellow chartreuse/,"ychart"],[/benedictine/,"benedictine"],[/drambuie/,"drambuie"],[/galliano/,"galliano"],[/fernet/,"fernet"],
 [/elderflower liqueur/,"elderflower"],[/creme de cassis/,"cassis"],[/creme de mure/,"mure"],[/creme de violette/,"violette"],[/creme de cacao/,"cacao"],[/creme de menthe/,"menthe"],
 [/irish cream/,"irishcream"],[/limoncello/,"limoncello"],[/peach schnapps/,"schnapps"],[/sour apple liqueur/,"appleliq"],[/pimm/,"pimms"],[/lillet/,"lillet"],
 [/sweet vermouth/,"sweetvermouth"],[/dry vermouth/,"dryvermouth"],[/fino sherry|dry sherry/,"sherry"],[/\bport\b/,"port"],
@@ -837,7 +845,7 @@ darkrum:["#6B3A1A",.7],agedrum:["#9A5B24",.6],cognac:["#B5651D",.6],brandy:["#B5
 campari:["#C4161C",1],aperol:["#F26A21",1],nonino:["#8B4A1B",.8],licor43:["#E9B52A",.8],capo:["#4A2412",.9],sweetvermouth:["#6E2A1A",.9],dryvermouth:["#F3EBC7",.1],lillet:["#F2E2A0",.2],
 heering:["#6E0F1E",1],grenadine:["#D3142A",1],cassis:["#3B0A33",1],mure:["#4A1040",1],violette:["#8C66C8",1],cacao:["#EADBC4",.2,.3],coffeeliq:["#2A140C",1],
 amaretto:["#A0541C",.8],irishcream:["#D9BD9A",.8,.7],menthe:["#3CCB7A",.9],gchart:["#9BD54A",.9],ychart:["#F2C431",.9],benedictine:["#C48A2A",.8],drambuie:["#C98B25",.8],
-galliano:["#F2C400",.9],fernet:["#1B0F0A",1],elderflower:["#EFE6C0",.2],limoncello:["#F5E23A",.9],schnapps:["#F6C79A",.3],appleliq:["#59D12F",1],pimms:["#B8541E",.8],
+galliano:["#F2C400",.9],fernet:["#1B0F0A",1],elderflower:["#EFE6C0",.2],falernum:["#E8D9A8",.3],limoncello:["#F5E23A",.9],schnapps:["#F6C79A",.3],appleliq:["#59D12F",1],pimms:["#B8541E",.8],
 orgeat:["#EDE3CF",.3,.4],sherry:["#E8C86A",.3],port:["#7A1530",.9],prosecco:["#F2E7A0",.15],champagne:["#F2E7A0",.15],stout:["#1A0F08",1],cider:["#C8892A",.8],
 orange:["#F59A1B",1],bloodorange:["#C7351A",1],grapefruitjuice:["#F26B5B",.8],pineapple:["#F5D84A",.8],cranberry:["#B3122E",1],tomato:["#C23B22",1],clamato:["#A83222",1],
 watermelon:["#F0526A",1],passion:["#F2B418",.9],cherryjuice:["#7A1227",1],pomjuice:["#A81530",1],lime:["#E5F0C0",.15],lemon:["#F7EBA6",.15],
@@ -932,7 +940,10 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.14",NOTES=[
+var VERSION="2.17",NOTES=[
+["2.17",["Gin Buck now uses ginger beer, with ginger ale as the swap."]],
+["2.16",["New drinks: Final Ward, Chartreuse Swizzle, Alaska, Division Bell and Green Chartreuse and Tonic.","New ingredient guide: Falernum.","Long drink names now fit on the drink screen without breaking mid-word."]],
+["2.15",["New drink: Cucumber Stiletto (vodka, elderflower liqueur, lime, cucumber)."]],
 ["2.14",["Drink log and Release notes now have a Back to drinks button at the top and bottom."]],
 ["2.13",["Phone layout: the search bar now stays pinned at the top while you scroll.","Tighter header, and the drink count with Reset and Surprise me now fit on one row.","Back-to-top button appears when you scroll down the list.","Bigger tap targets on filter chips and no tap delay."]],
 ["2.12",["Drink log is now a single list: each drink appears once, ordered by when it was last viewed, with its total number of views."]],
@@ -1065,7 +1076,7 @@ function ingDetail(k){
 function sheetHtml(x){
   var f=isFav(x);
   var h='<button class="back" type="button" data-back="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back to drinks</button>'
-   +'<div class="band" data-b="'+x.b+'"><div><h2 id="sh-name">'+x.n+'</h2><div class="sub">'+x.b+' | '+x.g+' | '+METHOD[x.m]+'</div></div>'
+   +'<div class="band" data-b="'+x.b+'"><div><h2 id="sh-name"'+(Math.max.apply(null,x.n.split(" ").map(function(w){return w.length}))>=10?' class="lw"':"")+'>'+x.n+'</h2><div class="sub">'+x.b+' | '+x.g+' | '+METHOD[x.m]+'</div></div>'
    +'<div class="band-r"><div class="band-b"><button class="x" id="sshare2" type="button" aria-label="Share this drink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg></button><button class="x" id="sfav" type="button" aria-pressed="'+f+'" aria-label="Save this drink">'+(f?"&#9829;":"&#9825;")+'</button><button class="x" id="close" type="button" aria-label="Close recipe">&times;</button></div>'
    +'<div class="rec">'+DIFF[x.d]+'<span>'+x.min+' min</span></div></div></div>';
   h+='<div class="sb" data-b="'+x.b+'"><div class="art">'+glassSVG(x,120)+'</div>';
