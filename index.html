@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html{color-scheme:light;-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}</style><title>Stir Crazy</title>
+<meta name="claude:search" content="A searchable cocktail recipe picker. Browse drinks by base spirit, taste and difficulty, tap one for a scalable recipe with ingredients, method and garnish. Has a drink log, favourites, and dark and light themes. Also known as a drink menu or bar recipe book.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,7 +323,7 @@ var D=[
 {n:"Capo Paper Plane",b:"Whiskey",d:2,min:4,g:"Coupe",m:"shake",long:0,tx:[1,3,2],ing:[["Bourbon",0.75],["Aperol",0.75],["Amaro del Capo",0.75],["Lemon juice",0.75]],st:["Add everything to a shaker with ice.","Shake hard for 12 seconds.","Double strain into a chilled coupe."],gar:"None"},
 {n:"Bobby Burns",b:"Whiskey",d:1,min:3,g:"Coupe",m:"stir",long:0,tx:[1,0,2],ing:[["Blended Scotch",2],["Sweet vermouth",0.75],["Benedictine",0.25]],st:["Chill a coupe in the freezer.","Stir everything with ice for 30 seconds.","Strain into the coupe."],gar:"Lemon twist"},
 {n:"B and B",b:"Brandy",d:1,min:1,g:"Rocks",m:"build",long:0,tx:[2,0,1],ing:[["Brandy",1.5],["Benedictine",0.5]],st:["Add one large ice cube to a rocks glass.","Add the brandy and Benedictine and stir for 10 seconds."],gar:"None"},
-{n:"Three Bottle Riff",b:"Whiskey",d:1,min:3,g:"Coupe",m:"stir",long:0,tx:[2,0,2],ing:[["Rye whiskey",1.5],["Amaro del Capo",0.75],["Benedictine",0.25],["Licor 43",0.25],["Angostura bitters",2,"dash"]],st:["Chill a coupe in the freezer.","Stir everything with ice for 30 seconds.","Strain into the coupe."],gar:"Orange twist, expressed over the drink"},
+{n:"Jamie's Riff",b:"Whiskey",d:1,min:3,g:"Rocks",m:"stir",long:0,tx:[2,0,2],ing:[["Rye whiskey",1.5],["Amaro del Capo",0.75],["Benedictine",0.25],["Licor 43",0.25],["Angostura bitters",2,"dash"]],st:["Add one large ice cube to a large rocks glass.","Stir everything with ice in a mixing glass for 30 seconds.","Strain over the large ice cube."],gar:"Brandied cherry"},
 {n:"Seelbach",b:"Whiskey",d:2,min:4,g:"Flute",m:"stir",long:1,tx:[1,0,3],ing:[["Bourbon",1],["Orange liqueur",0.5],["Angostura bitters",7,"dash"],["Peychaud's bitters",7,"dash"],["Champagne or sparkling wine",3]],st:["Chill a flute.","Add the bourbon, orange liqueur and both bitters to a mixing glass with ice and stir for 20 seconds.","Strain into the chilled flute.","Top with the sparkling wine."],gar:"Orange twist"},
 {n:"Tommy's Margarita",b:"Tequila",d:1,min:3,g:"Rocks",m:"shake",long:0,tx:[1,3,0],ing:[["Blanco tequila",2],["Lime juice",1],["Agave syrup",0.5]],st:["Shake everything with ice for 12 seconds.","Strain over fresh ice.","Make the syrup with 2 parts agave to 1 part warm water."],gar:"Lime wheel"},
 {n:"Paloma",b:"Tequila",d:1,min:3,g:"Highball",m:"build",long:1,tx:[1,2,1],ing:[["Blanco tequila",2],["Grapefruit juice",2],["Lime juice",0.5],["Soda water",2]],st:["Salt half the rim of a highball.","Fill with ice, then add the tequila, grapefruit juice and lime.","Top with soda water and stir gently."],gar:"Grapefruit wedge"},
@@ -378,6 +379,7 @@ var D=[
 /* ---- Vodka ---- */
 {n:"Vodka Martini",b:"Vodka",d:2,min:4,g:"Martini",m:"stir",long:0,tx:[0,0,0],ing:[["Vodka",2.5],["Dry vermouth",0.5]],st:["Stir both with ice for 30 seconds.","Strain into a chilled martini glass."],gar:"Lemon twist or olives"},
 {n:"Dirty Martini",b:"Vodka",d:2,min:4,g:"Martini",m:"stir",long:0,sv:1,tx:[0,0,0],ing:[["Vodka",2.5],["Dry vermouth",0.5],["Olive brine",0.5]],st:["Stir everything with ice for 30 seconds.","Strain into a chilled martini glass."],gar:"Three olives"},
+{n:"Bruschetta Martini",b:"Vodka",d:2,min:5,g:"Martini",m:"shake",long:0,sv:1,tx:[0,1,1],ing:[["Cherry tomatoes",2,"pc"],["Vodka",2],["Olive juice",0.25],["Lemon juice",0.5],["Basil leaves",2,"pc"],["Garlic slice (small)",1,"pc"],["Salt",1,"pinch"],["Black pepper",1,"pinch"]],st:["Chill a martini glass in the freezer.","Muddle the cherry tomatoes in a shaker.","Add everything else, keeping one basil leaf aside for garnish.","Add ice and shake hard for 10 to 15 seconds.","Fine strain into the chilled glass."],gar:"Basil leaf"},
 {n:"Bloody Mary",b:"Vodka",d:2,min:5,g:"Highball",m:"build",long:1,sv:1,tx:[0,1,1],ing:[["Vodka",2],["Tomato juice",4],["Lemon juice",0.5],["Worcestershire sauce",2,"dash"],["Hot sauce",2,"dash"],["Celery salt and pepper",1,"dash"]],st:["Rim a highball with celery salt if you like.","Add the ingredients to a shaker without ice and roll it back and forth to mix.","Pour over ice in the glass."],gar:"Celery stalk and a lemon wedge"},
 {n:"Caesar",b:"Vodka",d:2,min:5,g:"Highball",m:"build",long:1,sv:1,tx:[0,1,1],ing:[["Vodka",2],["Clamato juice",4],["Worcestershire sauce",2,"dash"],["Hot sauce",2,"dash"],["Lime juice",0.25]],st:["Rim a highball with celery salt and fill with ice.","Add the vodka, lime, Worcestershire and hot sauce.","Top with Clamato and stir."],gar:"Celery stalk and a lime wedge"},
 {n:"Screwdriver",b:"Vodka",d:1,min:2,g:"Highball",m:"build",long:1,tx:[2,1,0],ing:[["Vodka",2],["Orange juice",4]],st:["Fill a highball with ice.","Add the vodka and orange juice and stir."],gar:"Orange slice"},
@@ -940,7 +942,9 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.17",NOTES=[
+var VERSION="2.19",NOTES=[
+["2.19",["New drink: Bruschetta Martini (vodka, cherry tomato, basil, garlic, lemon)."]],
+["2.18",["Three Bottle Riff is now Jamie's Riff, served in a large rocks glass over one large ice cube with a brandied cherry."]],
 ["2.17",["Gin Buck now uses ginger beer, with ginger ale as the swap."]],
 ["2.16",["New drinks: Final Ward, Chartreuse Swizzle, Alaska, Division Bell and Green Chartreuse and Tonic.","New ingredient guide: Falernum.","Long drink names now fit on the drink screen without breaking mid-word."]],
 ["2.15",["New drink: Cucumber Stiletto (vodka, elderflower liqueur, lime, cucumber)."]],
