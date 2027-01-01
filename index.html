@@ -286,7 +286,7 @@ var D=[
 {n:"Ramos Gin Fizz",b:"Gin",d:3,min:10,g:"Collins",m:"shake",long:1,tx:[2,2,0],ing:[["Gin",2],["Lemon juice",0.5],["Lime juice",0.5],["Simple syrup",1],["Heavy cream",1],["Egg white",1,"pc"],["Orange flower water",3,"dash"],["Soda water","","top"]],st:["Add everything except the soda to a shaker. Shake without ice for 30 seconds.","Add ice and shake hard for a full minute.","Strain into a chilled glass with no ice.","Pour the soda in slowly so the foam rises above the rim."],gar:"None"},
 {n:"Moscow Mule",b:"Vodka",d:1,min:2,g:"Copper mug",m:"build",long:1,tx:[1,1,0],ing:[["Vodka",2],["Lime juice",0.5],["Ginger beer",4]],st:["Fill a mug with ice.","Add the vodka and lime juice.","Top with ginger beer and stir gently."],gar:"Lime wedge"},
 {n:"Cosmopolitan",b:"Vodka",d:2,min:4,g:"Coupe",m:"shake",long:0,tx:[2,2,0],ing:[["Citrus vodka",1.5],["Cointreau",1],["Lime juice",0.5],["Cranberry juice",1]],st:["Shake everything with ice for 12 seconds.","Strain into a chilled coupe."],gar:"Flamed orange peel"},
-{n:"Cucumber Gin Gimlet",b:"Gin",d:1,min:4,g:"Coupe",m:"shake",long:0,tx:[1,2,0],ing:[["Gin",2],["Lime juice",0.75],["Simple syrup",0.75],["Cucumber slices",3,"pc"]],st:["Muddle the cucumber with the simple syrup in a shaker.","Add the gin and lime juice, then shake hard with ice for 12 seconds.","Double strain into a chilled coupe.","Want it sharper? Cut the syrup to 1/2 oz."],gar:"Cucumber ribbon or slice"},
+{n:"Cucumber Gin Gimlet",b:"Gin",d:1,min:4,g:"Coupe",m:"shake",long:0,tx:[1,2,0],ing:[["Gin",2],["Lime juice",0.75],["Simple syrup",0.75],["Cucumber slices",3,"pc"],["Mint leaves",6,"pc"]],st:["Muddle the cucumber with the simple syrup in a shaker, then gently press the mint in. Do not shred it.","Add the gin and lime juice, then shake hard with ice for 12 seconds.","Double strain into a chilled coupe.","Want it sharper? Cut the syrup to 1/2 oz."],gar:"Cucumber slice and a mint leaf"},
 {n:"Pomegranate Martini",b:"Vodka",d:1,min:4,g:"Martini",m:"shake",long:0,tx:[2,2,0],ing:[["Vodka",1.5],["Pomegranate juice",1],["Orange liqueur",0.5],["Lime juice",0.5]],st:["Chill a martini glass in the freezer for a few minutes.","Shake everything with ice for 12 seconds.","Strain into the chilled glass.","Want it tarter? Use 3/4 oz lime juice. Citrus vodka also works in place of plain vodka."],gar:"Citrus twist, rosemary sprig or pomegranate seeds"},
 {n:"Final Ward",b:"Whiskey",d:2,min:4,g:"Coupe",m:"shake",long:0,tx:[1,3,1],ing:[["Rye whiskey",0.75],["Green Chartreuse",0.75],["Maraschino liqueur",0.75],["Lemon juice",0.75]],st:["Shake everything with ice for 12 seconds.","Double strain into a chilled coupe.","It is a Last Word with rye and lemon in place of gin and lime."],gar:"Brandied cherry (optional)"},
 {n:"Chartreuse Swizzle",b:"Liqueur & wine",d:2,min:4,g:"Collins",m:"build",long:1,tx:[2,2,1],ing:[["Green Chartreuse",1.5],["Pineapple juice",1],["Lime juice",0.75],["Falernum",0.5]],st:["Fill a Collins glass about halfway with crushed ice and add everything.","Swizzle with a bar spoon, or stir hard, until the outside of the glass frosts.","Pack in more crushed ice to form a dome.","No falernum? Use 1/4 oz simple syrup and a dash of Angostura bitters."],gar:"Mint sprig and grated nutmeg"},
@@ -952,7 +952,8 @@ function glassSVG(x,w){
 }
 
 
-var VERSION="2.32",NOTES=[
+var VERSION="2.33",NOTES=[
+["2.33",["Cucumber Gin Gimlet now includes mint."]],
 ["2.32",["New drink: Cucumber Gin Gimlet (gin, lime, simple syrup, muddled cucumber)."]],
 ["2.31",["New drink: Pomegranate Martini (vodka, pomegranate juice, orange liqueur, lime).","Long drink names no longer break mid-word on the drink screen."]],
 ["2.30",["Joey Margarita peppers and brine are now one ingredient line."]],
